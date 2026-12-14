@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conservas Vibras · Del mercado al frasco</title>
+<meta name="description" content="Recetario de más de 130 conservas, seguridad en el frasco, calculadora de precios, control de lotes y ventas por WhatsApp. Vibras Positivas HM · Caucasia.">
+<meta name="theme-color" content="#2f4a2b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icono-192.png">
+<link rel="apple-touch-icon" href="img/icono-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Conservas Vibras">
+<meta property="og:title" content="Conservas Vibras · Del mercado al frasco">
+<meta property="og:description" content="Más de 130 recetas de encurtidos, chutneys, ajíes y antipastos, con calculadora de precios y control de producción. Hecho en Caucasia por Vibras Positivas HM.">
+<meta property="og:url" content="https://conservas-vibras.netlify.app/">
+<meta property="og:image" content="https://conservas-vibras.netlify.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://conservas-vibras.netlify.app/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand" data-go="hoy"><span class="b1">Conservas</span><span class="b2">Vibras</span></div>
+  <div class="top-r">
+    <span class="reloj" id="reloj"></span>
+    <button class="chip" id="btnRefresh" data-i="actualizar">Actualizar</button>
+    <button class="chip lang" id="btnLang">EN</button>
+  </div>
+</header>
+
+<main id="app">
+  <!-- HOY -->
+  <section class="view" id="v-hoy">
+    <div class="hero" id="hero">
+      <div class="hero-slides" id="heroSlides"></div>
+      <div class="hero-txt">
+        <p class="kicker" data-i="kicker">Del mercado al frasco · Caucasia</p>
+        <h1 data-i="heroT">Conservas artesanales que se venden solas</h1>
+        <p data-i="heroP">Recetas, seguridad, costos y ventas en un solo lugar para montar tu línea de frascos.</p>
+        <div class="hero-btns">
+          <button class="btn sol" data-go="recetas" data-i="verRecetas">Ver recetas</button>
+          <button class="btn ghost" data-go="precios" data-i="calcular">Calcular precio</button>
+        </div>
+      </div>
+      <div class="dots" id="heroDots"></div>
+    </div>
+
+    <div class="wrap">
+      <div class="hoy-head">
+        <h2 data-i="hoyT">Hoy</h2>
+        <span class="fecha" id="hoyFecha"></span>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="grid2">
+        <article class="card dia" id="recetaDia"></article>
+        <article class="card" id="hoyLotes"></article>
+      </div>
+      <article class="card fechaesp" id="fechaEsp"></article>
+
+      <h3 class="sec" data-i="catsT">Explora por línea</h3>
+      <div class="cats-row" id="catsRow"></div>
+
+      <h3 class="sec" data-i="reglasT">Las 5 reglas que no se negocian</h3>
+      <div class="reglas" id="reglas"></div>
+    </div>
+  </section>
+
+  <!-- RECETAS -->
+  <section class="view" id="v-recetas" hidden>
+    <div class="wrap">
+      <h2 data-i="recetasT">Recetario</h2>
+      <div class="search">
+        <input id="q" type="search" autocomplete="off" data-ph="buscarPh" placeholder="Busca: mango, ají, cebolla, queso...">
+      </div>
+      <div class="filtros" id="filtros"></div>
+      <p class="count" id="count"></p>
+      <div class="lista" id="lista"></div>
+    </div>
+  </section>
+
+  <!-- DETALLE -->
+  <section class="view" id="v-det" hidden></section>
+
+  <!-- PRODUCCION -->
+  <section class="view" id="v-prod" hidden>
+    <div class="wrap">
+      <h2 data-i="prodT">Producción y ventas</h2>
+      <p class="lead" data-i="prodP">Anota cada lote: la app te dice cuándo está listo, cuándo vence y cuánto te queda en bodega.</p>
+      <div class="tabs-in" id="prodTabs">
+        <button class="on" data-pt="lotes" data-i="tLotes">Lotes</button>
+        <button data-pt="ventas" data-i="tVentas">Ventas</button>
+        <button data-pt="plan" data-i="tPlan">Plan semanal</button>
+      </div>
+      <div id="pt-lotes">
+        <form class="card form" id="fLote">
+          <h3 data-i="nuevoLote">Nuevo lote</h3>
+          <label><span data-i="receta">Receta</span><select id="lReceta"></select></label>
+          <div class="row3">
+            <label><span data-i="fecha">Fecha</span><input type="date" id="lFecha"></label>
+            <label><span data-i="frascos">Frascos</span><input type="number" id="lFrascos" min="1" value="10"></label>
+            <label><span data-i="reposo">Reposo (días)</span><input type="number" id="lReposo" min="0" value="7"></label>
+          </div>
+          <div class="row3">
+            <label><span data-i="costoU">Costo por frasco</span><input type="number" id="lCosto" min="0" step="50" placeholder="0"></label>
+            <label><span data-i="precioU">Precio de venta</span><input type="number" id="lPrecio" min="0" step="100" placeholder="0"></label>
+            <label><span data-i="tam">Tamaño</span><input id="lTam" value="300 g"></label>
+          </div>
+          <button class="btn sol" type="submit" data-i="guardarLote">Guardar lote</button>
+        </form>
+        <div id="lotes"></div>
+      </div>
+      <div id="pt-ventas" hidden>
+        <form class="card form" id="fVenta">
+          <h3 data-i="nuevaVenta">Registrar venta</h3>
+          <label><span data-i="lote">Lote</span><select id="vLote"></select></label>
+          <div class="row3">
+            <label><span data-i="cant">Cantidad</span><input type="number" id="vCant" min="1" value="1"></label>
+            <label><span data-i="precioU">Precio de venta</span><input type="number" id="vPrecio" min="0" step="100"></label>
+            <label><span data-i="cliente">Cliente</span><input id="vCliente" placeholder="Nombre"></label>
+          </div>
+          <button class="btn sol" type="submit" data-i="guardarVenta">Guardar venta</button>
+        </form>
+        <div class="card" id="resVentas"></div>
+        <div id="ventas"></div>
+      </div>
+      <div id="pt-plan" hidden>
+        <div class="card" id="plan"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRECIOS -->
+  <section class="view" id="v-precios" hidden>
+    <div class="wrap">
+      <h2 data-i="preciosT">La ganancia en cada frasco</h2>
+      <p class="lead" data-i="preciosP">Pon los números de tu lote. Nada de adivinar: ingredientes, empaque, gas y tu tiempo.</p>
+      <div class="calc">
+        <form class="card form" id="fCalc">
+          <label><span data-i="cNombre">Producto</span><input id="cNombre" value="Encurtido de pepino clásico"></label>
+          <div class="row2">
+            <label><span data-i="cIng">Ingredientes del lote ($)</span><input type="number" id="cIng" value="30500"></label>
+            <label><span data-i="cMerma">Merma del vegetal (%)</span><input type="number" id="cMerma" value="0"></label>
+          </div>
+          <div class="row2">
+            <label><span data-i="cFrascos">Frascos que salen</span><input type="number" id="cFrascos" value="10"></label>
+            <label><span data-i="cEmp">Frasco + tapa nueva + etiqueta + sello ($ c/u)</span><input type="number" id="cEmp" value="3100"></label>
+          </div>
+          <div class="row2">
+            <label><span data-i="cGas">Gas y agua (% sobre ingredientes)</span><input type="number" id="cGas" value="15"></label>
+            <label><span data-i="cSeg">Margen de seguridad (%)</span><input type="number" id="cSeg" value="10"></label>
+          </div>
+          <div class="row2">
+            <label><span data-i="cHoras">Horas de trabajo del lote</span><input type="number" id="cHoras" value="3" step="0.5"></label>
+            <label><span data-i="cHora">Valor de tu hora ($)</span><input type="number" id="cHora" value="9727"></label>
+          </div>
+          <p class="nota" data-i="horaNota">Referencia: salario mínimo 2026 de $1.750.905 (Decreto 1469 de 2025) con jornada de 42 horas semanales ≈ $9.727 la hora.</p>
+        </form>
+        <div class="card res" id="cRes"></div>
+        <div class="cmini" id="cMini"></div>
+      </div>
+      <div class="card" id="tablaMargen"></div>
+      <div class="card ideas" id="ideasGanancia"></div>
+    </div>
+  </section>
+
+  <!-- SEGURIDAD -->
+  <section class="view" id="v-seguro" hidden>
+    <div class="banner" style="background-image:url(img/est-frascos.jpg)">
+      <div><p class="kicker" data-i="segK">Seguridad alimentaria</p><h2 data-i="segT">Un frasco seguro es un cliente que vuelve</h2></div>
+    </div>
+    <div class="wrap" id="seguro"></div>
+  </section>
+
+  <!-- VENDER -->
+  <section class="view" id="v-vender" hidden>
+    <div class="banner" style="background-image:url(img/ven-estante.jpg)">
+      <div><p class="kicker" data-i="venK">Ventas</p><h2 data-i="venT">Que el frasco se venda con la mirada</h2></div>
+    </div>
+    <div class="wrap">
+      <div class="card cat-wa">
+        <h3 data-i="catalogoT">Catálogo por WhatsApp</h3>
+        <p data-i="catalogoP">Arma el mensaje con lo que tienes en bodega y precios, y compártelo en estados, grupos del barrio o a un cliente.</p>
+        <div id="catSel"></div>
+        <textarea id="catTxt" rows="9"></textarea>
+        <div class="hero-btns">
+          <button class="btn sol" id="btnWa" data-i="enviarWa">Abrir en WhatsApp</button>
+          <button class="btn line" id="btnCopy" data-i="copiar">Copiar texto</button>
+        </div>
+      </div>
+      <div id="vender"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="nav" id="nav">
+  <button data-go="hoy" class="on" data-i="nHoy">Hoy</button>
+  <button data-go="recetas" data-i="nRecetas">Recetas</button>
+  <button data-go="prod" data-i="nProd">Lotes</button>
+  <button data-go="precios" data-i="nPrecios">Precios</button>
+  <button data-go="seguro" data-i="nSeguro">Seguro</button>
+  <button data-go="vender" data-i="nVender">Vender</button>
+</nav>
+
+<footer class="pie">
+  <p><strong>Conservas Vibras</strong> · Vibras Positivas HM · Caucasia, Antioquia · 311 770 0431</p>
+  <p class="mini" data-i="pie">Fotos: Unsplash. Recetas adaptadas para producción casera; respeta siempre las reglas de seguridad.</p>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="recetas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
