@@ -45,7 +45,25 @@ const FOTOS = {
   esp:['hero-mesa','ace-conservas','est-tarros','mer-mercado']
 };
 const HERO = ['hero-estante','hero-despensa','hero-mesa','enc-cebolla','aji-montana','hero-bandeja','mer-mercado'];
-const img = r => `img/${FOTOS[r.cat][r.id % FOTOS[r.cat].length]}.jpg`;
+const ING = [[/sardina/i,'sardina'],[/huevo/i,'huevos'],[/queso|gorgonzola/i,'queso'],[/salami|jam[oó]n|chorizo|\bpavo|muchacho|carne|salchicha|\bpollo/i,'carnes'],
+  [/mango/i,'mango'],[/piña/i,'pina'],[/higo/i,'higo'],[/\bpera\b/i,'pera'],[/manzana verde/i,'manzana'],[/\buvas?\b/i,'uvas'],[/fresa/i,'fresa'],[/limón|limon/i,'limon'],
+  [/arándano|arandano/i,'arandano'],[/guayaba/i,'guayaba'],[/maracuy/i,'maracuya'],[/jengibre|gari/i,'jengibre'],[/mostaza a la|mostaza de/i,'mostaza'],[/pesto|chimichurri/i,'pesto'],
+  [/sal de|sal toscana/i,'sal'],[/cebolla|cebollitas|ajos rosados/i,'cebolla'],[/ajo negro|ajo confitado|ajo asado/i,'ajo2'],
+  [/jalape/i,'jalapeno'],[/okra/i,'okra'],[/espárrago|esparrago/i,'esparrago'],[/coliflor/i,'coliflor'],[/rábano|rabano|nabo/i,'rabano'],
+  [/habichuela/i,'habichuela'],[/remolacha/i,'remolacha'],[/mazorquita/i,'mazorquita'],[/maíz/i,'maiz'],[/berenjena|caponata/i,'berenjena'],
+  [/champiñ|shiitake/i,'shiitake'],[/cherry/i,'tomatecherry'],[/tomates? secos?/i,'tomateseco'],[/aceituna|tapenade/i,'aceituna'],[/alcachofa/i,'alcachofa'],
+  [/alcapar/i,'alcaparra'],[/arveja/i,'arveja'],[/pimiento|pimentón|pimenton|peperonata/i,'pimenton'],[/hinojo/i,'hinojo'],[/puerro/i,'puerro'],
+  [/brócoli|brocoli/i,'brocoli'],[/calabac/i,'calabacin'],[/pepino|pepinillo/i,'pepino'],[/aceite crocante|aceite de ají|mermelada de ají/i,'ajirojo2'],
+  [/ají dulce/i,'pimenton'],[/zanahoria/i,'../enc-zanahoria'],[/vinagre de hierbas/i,'../ace-aceites'],[/vegetales/i,'../enc-frascos'],
+  [/ají|aji/i,'ajirojo',100],[/\bajos?\b/i,'ajo',100],[/miel/i,'miel',100]];
+const img = r => {
+  if (!r._f) {
+    let best = null, bi = 1e9;
+    for (const [re, k, pen = 0] of ING) { const m = r.t.match(re); if (m && m.index + pen < bi) { bi = m.index + pen; best = k; } }
+    r._f = best ? `img/r/${best}.jpg` : `img/${FOTOS[r.cat][r.id % FOTOS[r.cat].length]}.jpg`;
+  }
+  return r._f;
+};
 const tituloR = r => LANG === 'en' ? r.en : r.t;
 const money = n => '$' + Math.round(n || 0).toLocaleString('es-CO');
 
